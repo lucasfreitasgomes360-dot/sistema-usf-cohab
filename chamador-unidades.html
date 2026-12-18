@@ -2,58 +2,375 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chamador - USF Cohab</title>
-    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=UozAUV-24X3r_VXOz5JmQpC87B1m0uRavbARi-j9H2f5NJQeFi0RX21z7ZIAUDDg3iU8_bpbqVuu55H07apNuq9p9Ug6PVZG7PzR5JCdyVHYPMthkOp5efZxKnmDC546qKn7VpWrdvmJjrYYsfb1eTLh8MnHOg7Je4_8w1Juwh61q_-8EUvtb9YauU-_8OfU2EH3mx38S8EFZlpDhdgzfAHes1mBRvIC7mzge7PBBtT7SR0KaFGcZhSzGPnvA73Eks6-pVc-ol3GXDGpawKhHc9BKVsSa8KiIPkD-ARsBnvrE2x-2Vp8ALobdMn37tT16WeMIQcLagXi1qBZJKGanw" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
-    <!-- Adicionado o link da biblioteca de ícones do Google -->
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" rel="stylesheet" />
     <style>
-        :root { --primary: #003366; --secondary: #007bff; --success: #28a745; --warning: #ff8c00; --info: #17a2b8; --light: #f8f9fa; }
-        body { font-family: 'Segoe UI', sans-serif; background: #eef2f7; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; min-height: 100vh; }
-        .container { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 450px; border-top: 10px solid var(--primary); }
-        .header-unidade { text-align: center; margin-bottom: 25px; }
-        .header-unidade h2 { color: var(--primary); margin: 0; font-size: 1.6rem; text-transform: uppercase; font-weight: 800; }
-        .header-unidade p { color: #d32f2f; margin: 2px 0 0 0; font-weight: bold; font-size: 1rem; }
-        .card-setor { background: var(--light); padding: 20px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #dee2e6; }
-        label { font-weight: bold; display: block; margin-bottom: 8px; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; }
-        select, input { width: 100%; padding: 14px; border-radius: 10px; border: 2px solid #ddd; box-sizing: border-box; font-size: 1rem; margin-bottom: 10px; }
-        .btn { border: none; border-radius: 10px; padding: 15px; font-weight: bold; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; color: white; text-transform: uppercase; width: 100%; margin-bottom: 10px; transition: filter 0.2s; }
-        /* Adicionada regra para alinhar o ícone com o texto do botão */
-        .btn .material-symbols-outlined { font-size: 1.3rem; margin-right: 5px; }
-        
+        :root {
+            --primary: #0f2942;
+            --primary-light: #1e4b7a;
+            --secondary: #2563eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #0891b2;
+            --purple: #7c3aed;
+            --danger: #dc2626;
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top, #e2e8f0 0%, #f8fafc 45%, #e2e8f0 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px;
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text-main);
+        }
+
+        .container {
+            background: var(--surface);
+            padding: 28px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(15, 41, 66, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.05);
+            width: 100%;
+            max-width: 470px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), #38bdf8);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .btn-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .btn-voltar:hover { color: var(--primary); border-color: #cbd5e1; }
+        .btn-voltar .material-symbols-outlined { font-size: 1rem; }
+
+        .header-unidade {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+        .header-unidade h2 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 1.55rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+        .header-unidade p {
+            color: var(--danger);
+            margin: 4px 0 0 0;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .card-setor {
+            background: var(--surface-alt);
+            padding: 18px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        label {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.78rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        select, input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 0.98rem;
+            font-family: inherit;
+            margin-bottom: 10px;
+            background: #fff;
+            color: var(--text-main);
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        select:focus, input[type="text"]:focus, input[type="number"]:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        input[type="color"] {
+            width: 100%;
+            height: 44px;
+            padding: 4px;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            background: #fff;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            width: 100%;
+            margin-bottom: 10px;
+            transition: all 0.18s ease;
+            box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .btn:active { transform: scale(0.97); }
+        .btn .material-symbols-outlined { font-size: 1.25rem; }
+
         .btn-blue { background: var(--secondary); }
-        /* Atualizada a classe btn-orange para ter texto escuro, resolvendo o contraste */
-        .btn-orange { background: var(--warning); color: #212529; } 
+        .btn-orange { background: var(--warning); color: #1e293b; }
         .btn-green { background: var(--success); }
         .btn-info { background: var(--info); }
-        .btn-purple { background: #6f42c1; }
-        
+        .btn-purple { background: var(--purple); }
+
         .flex-row { display: flex; gap: 10px; }
         .flex-row .btn { width: 50%; }
-        .status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #fff3cd; padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #ffeeba; text-align: center; }
-        .status-item { font-size: 0.85rem; color: #856404; }
-        .status-item b { font-size: 1.1rem; color: #000; }
-        .hist-container { margin-top: 25px; border-top: 2px dashed #ddd; padding-top: 20px; }
-        .hist-item { background: #fff; border: 1px solid #eee; padding: 12px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-        .btn-rechamada { background: #f1f3f5; border: none; padding: 8px 12px; border-radius: 6px; font-weight: bold; color: var(--secondary); cursor: pointer; }
-        #toast { visibility: hidden; min-width: 250px; background: #333; color: #fff; text-align: center; border-radius: 30px; padding: 16px; position: fixed; z-index: 10; top: 30px; left: 50%; transform: translateX(-50%); opacity: 0; transition: 0.5s; }
-        #toast.show { visibility: visible; opacity: 1; top: 50px; }
-        .footer-creditos { margin-top: 30px; text-align: center; font-size: 0.75rem; color: #777; line-height: 1.4; border-top: 1px solid #ddd; padding-top: 15px; width: 100%; max-width: 450px; }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .status-item {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 6px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .status-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 3px;
+        }
+        .st-normal::after { background: var(--secondary); }
+        .st-pref::after { background: var(--warning); }
+        .st-coleta::after { background: var(--purple); }
+        .st-odonto::after { background: var(--info); }
+
+        .status-item span {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+        .status-item b {
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hist-container {
+            margin-top: 22px;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 18px;
+        }
+
+        .hist-item {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .hist-info b {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+        .hist-info small {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .btn-rechamada {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+        .btn-rechamada:hover { background: var(--secondary); color: #fff; }
+        .btn-rechamada:active { transform: scale(0.95); }
+
+        .aviso-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-top: 8px;
+            font-size: 0.88rem;
+            gap: 8px;
+        }
+        .aviso-actions { display: flex; gap: 4px; }
+        .btn-icon {
+            border: none;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-icon .material-symbols-outlined { font-size: 1.15rem; }
+        .btn-icon.edit { color: var(--secondary); }
+        .btn-icon.delete { color: var(--danger); }
+        .btn-icon:hover { background: #f1f5f9; }
+
+        .btn-reset {
+            display: block;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 24px auto 0;
+            background: none;
+            border: none;
+            transition: color 0.2s;
+        }
+        .btn-reset:hover { color: var(--danger); }
+
+        #toast {
+            visibility: hidden;
+            min-width: 220px;
+            background: #0f172a;
+            color: #fff;
+            text-align: center;
+            border-radius: 999px;
+            padding: 12px 22px;
+            position: fixed;
+            z-index: 99;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .footer-creditos {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            width: 100%;
+            max-width: 470px;
+        }
+        .footer-creditos b { color: var(--primary); }
     </style>
 </head>
 <body>
     <div id="toast">Operação realizada!</div>
+
     <div class="container">
+        <div class="top-bar">
+            <a href="index.html" class="btn-voltar">
+                <span class="material-symbols-outlined">arrow_back</span> Início
+            </a>
+        </div>
+
         <div class="header-unidade">
             <h2>USF Cohab</h2>
             <p>Dr. Olimpio Cavalheiro</p>
         </div>
         
         <div class="card-setor">
-            <label>Selecione seu Setor</label>
+            <label for="categoria">Selecione seu Setor</label>
             <select id="categoria" onchange="trocouCategoria()">
                 <option value="">-- Escolha o Setor --</option>
-                <!-- Emojis substituídos por texto limpo -->
                 <option value="acolhimento">ACOLHIMENTO</option>
                 <option value="recepcao">RECEPÇÃO</option>
                 <option value="medico">MÉDICO</option>
@@ -67,10 +384,10 @@
 
         <div id="areaChamada" style="display:none">
             <div id="painelStatus" class="status-grid" style="display:none">
-                <div class="status-item">Normal: <b id="stNormal">0</b></div>
-                <div class="status-item">Pref: <b id="stPref">0</b></div>
-                <div class="status-item">Coleta: <b id="stColeta">0</b></div>
-                <div class="status-item">Odonto: <b id="stOdonto">0</b></div>
+                <div class="status-item st-normal"><span>Normal</span><b id="stNormal">0</b></div>
+                <div class="status-item st-pref"><span>Pref</span><b id="stPref">0</b></div>
+                <div class="status-item st-coleta"><span>Coleta</span><b id="stColeta">0</b></div>
+                <div class="status-item st-odonto"><span>Odonto</span><b id="stOdonto">0</b></div>
             </div>
 
             <div id="interfaceAcolhimento" style="display:none">
@@ -87,13 +404,12 @@
             </div>
 
             <div id="selecaoSala">
-                <label>Sua Sala/Local</label>
+                <label for="minhaSala">Sua Sala / Local</label>
                 <select id="minhaSala" onchange="configurarTela()"></select>
             </div>
 
-            <div id="interfaceRecepcao" style="display:none; margin-top: 15px;">
+            <div id="interfaceRecepcao" style="display:none; margin-top: 12px;">
                 <div class="flex-row">
-                    <!-- Emojis substituídos por ícones Material Symbols -->
                     <button class="btn btn-blue" onclick="gerarSenha('NORMAL', 'SENHA')">
                         <span class="material-symbols-outlined">confirmation_number</span> NORMAL
                     </button>
@@ -106,44 +422,44 @@
                 </button>
             </div>
 
-            <div id="interfaceColeta" style="display:none; margin-top:15px;">
+            <div id="interfaceColeta" style="display:none; margin-top:12px;">
                 <button class="btn btn-purple" onclick="gerarSenha('COLETA', 'SENHA COLETA')">
                     <span class="material-symbols-outlined">science</span> CHAMAR COLETA
                 </button>
             </div>
 
-            <div id="interfaceNome" style="display:none; margin-top: 15px;">
-                <label id="labelNome">Nome do Paciente</label>
-                <input type="text" id="nomePaciente" placeholder="Digite o nome...">
+            <div id="interfaceNome" style="display:none; margin-top: 12px;">
+                <label id="labelNome" for="nomePaciente">Nome do Paciente</label>
+                <input type="text" id="nomePaciente" placeholder="Digite o nome e pressione Enter...">
                 <button class="btn btn-green" onclick="enviarChamadaNome()">
                     <span class="material-symbols-outlined">campaign</span> CHAMAR NA TV
                 </button>
             </div>
 
             <div id="interfaceAvisos" style="display:none; margin-top: 20px;">
-                <label>Mensagem para TV</label>
+                <label for="inputAvisoUnidade">Mensagem para TV</label>
                 <input type="text" id="inputAvisoUnidade" placeholder="O que vai aparecer na TV...">
-                <label>Cor do Card</label>
-                <input type="color" id="corAviso" value="#007bff">
+                <label for="corAviso">Cor do Card</label>
+                <input type="color" id="corAviso" value="#2563eb">
                 <input type="hidden" id="editAvisoKey">
                 <button id="btnSalvarAviso" class="btn btn-blue" onclick="salvarAvisoTV()">
                     <span class="material-symbols-outlined">save</span> SALVAR AVISO
                 </button>
-                <div id="listaAvisosGerencia" style="margin-top:15px;"></div>
+                <div id="listaAvisosGerencia" style="margin-top:16px;"></div>
             </div>
 
             <div class="hist-container" id="sessaoHistorico" style="display:none">
-                <label>Últimos de: <span id="nomeSalaHistorico" style="color:var(--secondary)"></span></label>
+                <label>Últimas chamadas de: <span id="nomeSalaHistorico" style="color:var(--secondary)"></span></label>
                 <div id="listaHistorico"></div>
             </div>
             
-            <p style="text-align:center; color:#ccc; font-size:0.7rem; cursor:pointer; margin-top:30px;" onclick="resetContadores()">Reiniciar Sistema</p>
+            <button class="btn-reset" onclick="resetContadores()">Reiniciar Contadores do Sistema</button>
         </div>
     </div>
 
     <div class="footer-creditos">
         Desenvolvido por <b>Lucas Freitas Gomes</b> &copy; 2026<br>
-        USF Cohab
+        USF Cohab &bull; Dr. Olimpio Cavalheiro
     </div>
 
     <script>
@@ -160,7 +476,7 @@
         firebase.initializeApp(firebaseConfig);
         const database = firebase.database();
         
-        let historicosPorSala = {};
+        let historicosPorSala = JSON.parse(localStorage.getItem('usf_cohab_historico') || '{}');
 
         const config = {
             acolhimento: { salas: ["Mesa Acolhimento"], tipo: 'acolhimento' },
@@ -173,7 +489,19 @@
             gerencia: { salas: ["Gerência"], tipo: 'nome' }
         };
 
-        function mostrarToast(msg) { const t = document.getElementById("toast"); t.innerText = msg; t.className = "show"; setTimeout(() => { t.className = ""; }, 3000); }
+        document.getElementById('nomePaciente').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                enviarChamadaNome();
+            }
+        });
+
+        function mostrarToast(msg) {
+            const t = document.getElementById("toast");
+            t.innerText = msg;
+            t.className = "show";
+            setTimeout(() => { t.className = ""; }, 2800);
+        }
 
         database.ref('acolhimento').on('value', snap => {
             const d = snap.val() || {normal:0, pref:0, coleta:0, odonto:0};
@@ -186,13 +514,23 @@
         function trocouCategoria() {
             const cat = document.getElementById('categoria').value;
             const selSala = document.getElementById('minhaSala');
-            if (!cat) { document.getElementById('areaChamada').style.display="none"; return; }
+            if (!cat) { document.getElementById('areaChamada').style.display = "none"; return; }
             selSala.innerHTML = "";
-            config[cat].salas.forEach(s => { let o = document.createElement('option'); o.value = s; o.innerText = s; selSala.appendChild(o); });
+            config[cat].salas.forEach(s => {
+                let o = document.createElement('option');
+                o.value = s;
+                o.innerText = s;
+                selSala.appendChild(o);
+            });
             const lbl = document.getElementById('labelNome');
             const inp = document.getElementById('nomePaciente');
-            if(cat === 'gerencia') { lbl.innerText = "Nome do Colaborador"; inp.placeholder = "Digite o nome do colaborador..."; }
-            else { lbl.innerText = "Nome do Paciente"; inp.placeholder = "Digite o nome..."; }
+            if(cat === 'gerencia') {
+                lbl.innerText = "Nome do Colaborador";
+                inp.placeholder = "Digite o nome do colaborador...";
+            } else {
+                lbl.innerText = "Nome do Paciente";
+                inp.placeholder = "Digite o nome e pressione Enter...";
+            }
             configurarTela();
         }
 
@@ -206,7 +544,7 @@
             document.getElementById('interfaceColeta').style.display = (salaAtual === "Sala de Coleta") ? 'block' : 'none';
             document.getElementById('selecaoSala').style.display = (cat === 'acolhimento') ? 'none' : 'block';
             document.getElementById('sessaoHistorico').style.display = (cat !== 'acolhimento') ? 'block' : 'none';
-            document.getElementById('painelStatus').style.display = (cat === 'recepcao' || salaAtual === "Sala de Coleta") ? 'block' : 'none';
+            document.getElementById('painelStatus').style.display = (cat === 'recepcao' || salaAtual === "Sala de Coleta") ? 'grid' : 'none';
             document.getElementById('areaChamada').style.display = "block";
             renderizarHistorico();
             if(cat === 'gerencia') atualizarListaAvisos();
@@ -214,7 +552,10 @@
 
         function gerarSenha(key, prefixo) {
             database.ref('contador/' + key).transaction(v => (v || 0) + 1, (err, comm, snap) => {
-                if (comm) { enviarParaFirebase(`${prefixo} ${String(snap.val()).padStart(2, '0')}`); mostrarToast("Enviado!"); }
+                if (comm) {
+                    enviarParaFirebase(`${prefixo} ${String(snap.val()).padStart(2, '0')}`);
+                    mostrarToast("Chamada enviada para a TV!");
+                }
             });
         }
 
@@ -222,9 +563,12 @@
             const input = document.getElementById('nomePaciente');
             const cat = document.getElementById('categoria').value;
             let texto = input.value.trim();
-            if(texto !== "") { 
+            if(texto !== "") {
                 if(cat === 'gerencia') { texto = "COLABORADOR: " + texto; }
-                enviarParaFirebase(texto); input.value = ""; mostrarToast("Enviado!"); 
+                enviarParaFirebase(texto);
+                input.value = "";
+                input.focus();
+                mostrarToast("Chamada enviada para a TV!");
             }
         }
 
@@ -232,20 +576,25 @@
             const sala = document.getElementById('minhaSala').value;
             database.ref('fila_chamadas').push({ msg: texto, local: sala, hora: Date.now() });
             if (!historicosPorSala[sala]) historicosPorSala[sala] = [];
-            historicosPorSala[sala].unshift({ texto: texto, hora: new Date().toLocaleTimeString() });
+            historicosPorSala[sala].unshift({ texto: texto, hora: new Date().toLocaleTimeString('pt-BR') });
             if(historicosPorSala[sala].length > 5) historicosPorSala[sala].pop();
+            localStorage.setItem('usf_cohab_historico', JSON.stringify(historicosPorSala));
             renderizarHistorico();
         }
 
         function renderizarHistorico() {
             const sala = document.getElementById('minhaSala').value;
             const lista = document.getElementById('listaHistorico');
-            if(!lista) return; lista.innerHTML = "";
+            if(!lista) return;
+            lista.innerHTML = "";
             document.getElementById('nomeSalaHistorico').innerText = sala;
-            if (historicosPorSala[sala]) {
+            if (historicosPorSala[sala] && historicosPorSala[sala].length > 0) {
                 historicosPorSala[sala].forEach(item => {
-                    lista.innerHTML += `<div class="hist-item"><div><b>${item.texto}</b> <small>(${item.hora})</small></div><button class="btn-rechamada" onclick="enviarParaFirebase('${item.texto}')">RECHAMAR</button></div>`;
+                    const textoEscapado = item.texto.replace(/'/g, "\'");
+                    lista.innerHTML += `<div class="hist-item"><div class="hist-info"><b>${item.texto}</b><small>${item.hora}</small></div><button class="btn-rechamada" onclick="enviarParaFirebase('${textoEscapado}')">RECHAMAR</button></div>`;
                 });
+            } else {
+                lista.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.82rem; padding:12px 0;">Nenhuma chamada recente nesta sala.</div>`;
             }
         }
 
@@ -256,7 +605,7 @@
                 coleta: parseInt(document.getElementById('inputColeta').value) || 0,
                 odonto: parseInt(document.getElementById('inputOdonto').value) || 0
             };
-            database.ref('acolhimento').set(d).then(() => mostrarToast("Sincronizado!"));
+            database.ref('acolhimento').set(d).then(() => mostrarToast("Senhas sincronizadas!"));
         }
 
         function salvarAvisoTV() {
@@ -268,27 +617,50 @@
                 database.ref('avisos_unidade/' + key).update({msg, cor}).then(() => {
                     document.getElementById('editAvisoKey').value = "";
                     document.getElementById('btnSalvarAviso').innerHTML = `<span class="material-symbols-outlined">save</span> SALVAR AVISO`;
-                    mostrarToast("Alterado!");
+                    mostrarToast("Aviso atualizado!");
                 });
             } else {
-                database.ref('avisos_unidade').push({msg, cor}).then(() => mostrarToast("Criado!"));
+                database.ref('avisos_unidade').push({msg, cor}).then(() => mostrarToast("Aviso criado!"));
             }
             document.getElementById('inputAvisoUnidade').value = "";
         }
 
         function atualizarListaAvisos() {
             database.ref('avisos_unidade').on('value', snap => {
-                const container = document.getElementById('listaAvisosGerencia'); container.innerHTML = "<b>Avisos Ativos:</b><br>";
+                const container = document.getElementById('listaAvisosGerencia');
+                container.innerHTML = "<label>Avisos Ativos</label>";
                 snap.forEach(child => {
                     const data = child.val();
-                    // Substituídos os emojis de edição e exclusão por texto/ícones
-                    container.innerHTML += `<div style="display:flex; justify-content:space-between; padding:5px; border-bottom:1px solid #eee;"><div><span style="color:${data.cor}">●</span> ${data.msg}</div><div><button style="border:none; background:none; cursor:pointer; color:var(--secondary);" onclick="prepararEdicao('${child.key}', '${data.msg}', '${data.cor}')"><span class="material-symbols-outlined">edit</span></button><button style="border:none; background:none; cursor:pointer; color:var(--danger);" onclick="excluirAviso('${child.key}')"><span class="material-symbols-outlined">delete</span></button></div></div>`;
+                    const msgEscapada = data.msg.replace(/'/g, "\'");
+                    container.innerHTML += `<div class="aviso-item"><div><span style="color:${data.cor}; font-size:1.1rem; margin-right:6px;">●</span>${data.msg}</div><div class="aviso-actions"><button class="btn-icon edit" onclick="prepararEdicao('${child.key}', '${msgEscapada}', '${data.cor}')" title="Editar"><span class="material-symbols-outlined">edit</span></button><button class="btn-icon delete" onclick="excluirAviso('${child.key}')" title="Excluir"><span class="material-symbols-outlined">delete</span></button></div></div>`;
                 });
             });
         }
-        function prepararEdicao(key, msg, cor) { document.getElementById('inputAvisoUnidade').value = msg; document.getElementById('corAviso').value = cor; document.getElementById('editAvisoKey').value = key; document.getElementById('btnSalvarAviso').innerHTML = `<span class="material-symbols-outlined">save</span> SALVAR ALTERAÇÃO`; }
-        function excluirAviso(key) { if(confirm("Excluir?")) database.ref('avisos_unidade/'+key).remove(); }
-        function resetContadores() { if(confirm("Zerar?")) { const pass = prompt("Senha:"); if(btoa(pass) === "Y29oYWIyMDI2") { database.ref('contador').set({ NORMAL: 0, PREFERENCIAL: 0, COLETA: 0, ODONTO: 0 }); database.ref('acolhimento').set({ normal: 0, pref: 0, coleta: 0, odonto: 0 }); mostrarToast("Resetado!"); } } }
+
+        function prepararEdicao(key, msg, cor) {
+            document.getElementById('inputAvisoUnidade').value = msg;
+            document.getElementById('corAviso').value = cor;
+            document.getElementById('editAvisoKey').value = key;
+            document.getElementById('btnSalvarAviso').innerHTML = `<span class="material-symbols-outlined">save</span> SALVAR ALTERAÇÃO`;
+        }
+
+        function excluirAviso(key) {
+            if(confirm("Deseja excluir este aviso?")) database.ref('avisos_unidade/' + key).remove();
+        }
+
+        function resetContadores() {
+            if(confirm("Zerar todos os contadores?")) {
+                const pass = prompt("Digite a senha:");
+                if(pass && btoa(pass) === "Y29oYWIyMDI2") {
+                    database.ref('contador').set({ NORMAL: 0, PREFERENCIAL: 0, COLETA: 0, ODONTO: 0 });
+                    database.ref('acolhimento').set({ normal: 0, pref: 0, coleta: 0, odonto: 0 });
+                    localStorage.removeItem('usf_cohab_historico');
+                    historicosPorSala = {};
+                    renderizarHistorico();
+                    mostrarToast("Sistema resetado!");
+                }
+            }
+        }
     </script>
 </body>
 </html>
